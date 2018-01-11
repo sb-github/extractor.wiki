@@ -1,5 +1,7 @@
 >
-First of all, we need to create a new document - named  **parsed_vacancy** sample script: 
+First of all, we need to create a new document - named  **parsed_vacancy**.  
+
+**parsed_vacancy** sample script: 
 
 `db.parsed_vacancy.insertMany([`  
 `{_id: 1, vacancy_id: 1, crawler_id: 1, link: "https://www.work.ua/jobs/2981307/", raw_vacancy: ["Java","MySQL","MongoDB","OOP","office", "in","the"]},`    
@@ -8,14 +10,15 @@ First of all, we need to create a new document - named  **parsed_vacancy** sampl
 `{_id: 4, vacancy_id: 4, crawler_id: 1, link: "https://www.work.ua/jobs/29813010/", raw_vacancy: ["Java","OOP","MongoDB","JSON","a","friendly"]}]);`
 
 This document contains fields: 
-* **_id** - id (for a better view we used _integer_ type  `_id`)
-* **vacancy_id** -  foreign key to document **vacancy** (for a better view we used _integer_ type)
-* **crawler_id** -  foreign key to document **crawler**
-* **link**       - is field that contains reference to a weblink with vacancy
-* **raw_vacancy** - is an array that contains words from the field description 
+* **_id** - id (for a better view we used _integer_ type  `_id`);
+* **vacancy_id** -  foreign key to document **vacancy** (for a better view we used _integer_ type);
+* **crawler_id** -  foreign key to document **crawler**;
+* **link**       - field that contains reference to a weblink with vacancy;
+* **raw_vacancy** - array that contains words from the field description. 
  
-The other document named **stop_word** contains words that must be excluded from filling the document **graph_skill**
-sample script:
+The other document named **stop_word** contains words that must be excluded while filling the document **graph_skill**.  
+
+**stop_word** sample script:
 
 `db.stop_word.insertMany([`  
 `{_id:1, key: "office", value: 0},`  
@@ -29,9 +32,14 @@ sample script:
 `{_id:9, key: "a", value: 0},`  
 `{_id:10, key: "friendly", value: 0}]);`  
 
-The final document is **graph_skill**. The document contains skills and its connections subskills, also each connected subskill has weight with the skill that represents how many times these two skills were seen in the same vacancy,  
-sample script:  
+This document contains fields: 
+* **_id** - id (for a better view we used _integer_ type  `_id`);
+* **key** - value that contains stop word;
+* **value** - always 0.
 
+The final document is **graph_skill**. The document contains skills and its connected subskills, also each subskill has connection weight with the skill that represents how many times these two skills were seen in the same vacancy.  
+  
+**graph_skill** sample script:  
 
 `db.gpraph_skill.insertMany([ `   
 `{_id: 1, "skill": "Java",  "connects":[`  
@@ -98,8 +106,8 @@ sample script:
 `]);`  
 
 This document contains fields: 
-* **_id** - id (for a better view we used integer type  `_id`)
-* **skill** -  is a value that must be taken from the field **raw_vacancy** checked if it is not a **stop_word**, then to be written (_in a graph view it is the main node).
-* **connects.subskill** -  is a value that must be taken from the field **raw_vacancy**  (**NOTE** each word from the **row_vacancy** must be added, as the _subskill_ and must be written as an _embedded document_, exclude that one which was taken as a skill see an example above in the sample  script)
-* **connects.weight**      - is a field that contains the quantity of time these skills have appeared 
-* **connects.parser_id** - is an array that contains ids of document **parsed_vacancy** where the subskill and the skill matched in the same **raw_vacancy**
+* **_id** - id (for a better view we used integer type  `_id`);
+* **skill** - value that must be taken from the field **raw_vacancy** and checked if it is not a **stop_word**, then to be written (_in a graph view it is the main node);
+* **connects.subskill** - value that must be taken from the field **raw_vacancy**  (**NOTE** each word from the **row_vacancy** must be added, as the _subskill_ and must be written as an _embedded document_, exclude that one which was taken as a skill see an example above in the sample script);
+* **connects.weight**      - field that contains the quantity of time these skills have appeared;
+* **connects.parser_id** - array that contains ids of document **parsed_vacancy** where the subskill and the skill matched in the same **raw_vacancy**.
