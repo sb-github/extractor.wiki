@@ -21,21 +21,20 @@ The other document named **stop_word** contains words that must be excluded whil
 **stop_word** sample script:
 
 `db.stop_word.insertMany([`  
-`{_id:1, key: "office", value: 0},`  
-`{_id:2, key: "in", value: 0},`  
-`{_id:3, key: "the", value: 0},`  
-`{_id:4, key: "must", value: 0},`  
-`{_id:5, key: "have", value: 0},`  
-`{_id:6, key: "cookies", value: 0},`  
-`{_id:7, key: "client", value: 0},`  
-`{_id:8, key: "trips", value: 0},`  
-`{_id:9, key: "a", value: 0},`  
-`{_id:10, key: "friendly", value: 0}]);`  
+`{_id:1, key: "office"},`  
+`{_id:2, key: "in"},`  
+`{_id:3, key: "the"},`  
+`{_id:4, key: "must"},`  
+`{_id:5, key: "have"},`  
+`{_id:6, key: "cookies"},`  
+`{_id:7, key: "client"},`  
+`{_id:8, key: "trips"},`  
+`{_id:9, key: "a"},`  
+`{_id:10, key: "friendly"}]);`  
 
 This document contains fields: 
 * **_id** - id (for a better view we used _integer_ type  `_id`);
-* **key** - value that contains stop word;
-* **value** - always 0.
+* **key** - value that contains stop word.
 
 The final document is **graph_skill**. The document contains skills and its connected subskills, also each subskill has connection weight with the skill that represents how many times these two skills were seen in the same vacancy.  
   
