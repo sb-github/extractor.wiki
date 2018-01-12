@@ -2,8 +2,9 @@
 
 ![](https://github.com/sb-github/resources/blob/master/base%20diagram.png)
 
-Platform contains 3 main parts:
+Platform contains 4 parts:
 - platform (user interface);
+- analytics:
 - extractor;
 - crawler.
 
