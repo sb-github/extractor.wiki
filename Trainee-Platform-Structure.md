@@ -1,6 +1,6 @@
 **Trainee Platform** is the platform for trainees, where they can train and develop their skills, check their progress and find information about skills and their sub-skills.
 
-![](https://github.com/sb-github/resources/blob/master/base%20diagram.png)
+![](https://github.com/sb-github/extractor/blob/develop/src/main/resources/wiki_images/base%20diagram.png)
 
 Trainee Platform contains 4 parts:
 - platform;
