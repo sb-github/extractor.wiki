@@ -5,7 +5,7 @@
 5. If you don’t have AWS installed, install it with following commands:  
    - **sudo apt install python-pip**
    - **pip install awscli**
-6. Login to SB account: **aws configure - - profile softbistro** (credentials: https://docs.google.com/document/d/1PUXF0KGQVTCfj9o9PsJcuJtpZ_cFh7a9bc60JciyNI8/edit).
+6. Login to SB account: **aws configure - - profile softbistro**.
 7. Retrieve the docker login command that you can use to authenticate your Docker client to your registry: **aws ecr get-login - -no-include-email - -profile softbistro | bash**
 8. Connect to server: **ssh developer@sb-docker-srv.km.sftb** (password: developer)
 9. Clone your git repository with dockerfile in it: **git clone /repository_url**.
